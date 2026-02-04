@@ -1,5 +1,4 @@
 import {
-  mockTenants,
   mockProfiles,
   mockPosts,
   mockVereine,
@@ -9,7 +8,6 @@ import {
 } from '@/lib/mock-data'
 
 type MockData = {
-  tenants: typeof mockTenants
   profiles: typeof mockProfiles
   posts: typeof mockPosts
   vereine: typeof mockVereine
@@ -18,7 +16,6 @@ type MockData = {
 }
 
 const data: MockData = {
-  tenants: mockTenants,
   profiles: mockProfiles,
   posts: mockPosts,
   vereine: mockVereine,

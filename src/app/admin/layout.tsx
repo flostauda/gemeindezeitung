@@ -1,8 +1,8 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
-import { getCurrentUserTenant } from '@/lib/tenant'
 import { AdminSidebar } from '@/components/admin/sidebar'
 import { Toaster } from '@/components/ui/sonner'
+import { siteConfig } from '@/lib/config'
 
 export default async function AdminLayout({
   children,
@@ -16,11 +16,9 @@ export default async function AdminLayout({
     redirect('/auth/login')
   }
 
-  const tenant = await getCurrentUserTenant()
-
   return (
     <div className="flex h-screen">
-      <AdminSidebar tenantName={tenant?.name} />
+      <AdminSidebar siteName={siteConfig.name} />
       <main className="flex-1 overflow-y-auto bg-gray-50">
         <div className="p-8">
           {children}

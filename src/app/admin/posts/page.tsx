@@ -88,7 +88,7 @@ export default async function PostsPage() {
                       </Button>
                     </Link>
                     {post.is_published && (
-                      <Link href={`/v/${post.slug}`} target="_blank">
+                      <Link href={`/artikel/${post.slug}`} target="_blank">
                         <Button variant="ghost" size="sm">
                           <Eye className="mr-1 h-4 w-4" />
                           Ansehen

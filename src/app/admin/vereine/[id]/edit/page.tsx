@@ -8,8 +8,9 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { TiptapEditor } from '@/components/editor/tiptap-editor'
+import { ImageUpload } from '@/components/editor/image-upload'
 import { toast } from 'sonner'
-import { ArrowLeft, Save, Trash2 } from 'lucide-react'
+import { ArrowLeft, Save, Trash2, X } from 'lucide-react'
 import Link from 'next/link'
 
 function generateSlug(name: string): string {
@@ -38,6 +39,11 @@ export default function EditVereinPage() {
   const [contactPhone, setContactPhone] = useState('')
   const [website, setWebsite] = useState('')
   const [address, setAddress] = useState('')
+  const [facebook, setFacebook] = useState('')
+  const [instagram, setInstagram] = useState('')
+  const [youtube, setYoutube] = useState('')
+  const [tiktok, setTiktok] = useState('')
+  const [whatsapp, setWhatsapp] = useState('')
 
   useEffect(() => {
     async function loadVerein() {
@@ -62,6 +68,11 @@ export default function EditVereinPage() {
       setContactPhone(data.contact_phone || '')
       setWebsite(data.website || '')
       setAddress(data.address || '')
+      setFacebook(data.facebook || '')
+      setInstagram(data.instagram || '')
+      setYoutube(data.youtube || '')
+      setTiktok(data.tiktok || '')
+      setWhatsapp(data.whatsapp || '')
       setLoading(false)
     }
 
@@ -88,6 +99,11 @@ export default function EditVereinPage() {
         contact_phone: contactPhone || null,
         website: website || null,
         address: address || null,
+        facebook: facebook || null,
+        instagram: instagram || null,
+        youtube: youtube || null,
+        tiktok: tiktok || null,
+        whatsapp: whatsapp || null,
       })
       .eq('id', vereinId)
 
@@ -244,15 +260,91 @@ export default function EditVereinPage() {
                   placeholder="Straße, PLZ Ort"
                 />
               </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Social Media</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="logoUrl">Logo URL</Label>
+                <Label htmlFor="facebook">Facebook</Label>
                 <Input
-                  id="logoUrl"
-                  value={logoUrl}
-                  onChange={(e) => setLogoUrl(e.target.value)}
-                  placeholder="https://..."
+                  id="facebook"
+                  value={facebook}
+                  onChange={(e) => setFacebook(e.target.value)}
+                  placeholder="https://facebook.com/..."
                 />
               </div>
+              <div className="space-y-2">
+                <Label htmlFor="instagram">Instagram</Label>
+                <Input
+                  id="instagram"
+                  value={instagram}
+                  onChange={(e) => setInstagram(e.target.value)}
+                  placeholder="https://instagram.com/..."
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="youtube">YouTube</Label>
+                <Input
+                  id="youtube"
+                  value={youtube}
+                  onChange={(e) => setYoutube(e.target.value)}
+                  placeholder="https://youtube.com/..."
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="tiktok">TikTok</Label>
+                <Input
+                  id="tiktok"
+                  value={tiktok}
+                  onChange={(e) => setTiktok(e.target.value)}
+                  placeholder="https://tiktok.com/..."
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="whatsapp">WhatsApp</Label>
+                <Input
+                  id="whatsapp"
+                  value={whatsapp}
+                  onChange={(e) => setWhatsapp(e.target.value)}
+                  placeholder="+39..."
+                />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Logo</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {logoUrl ? (
+                <div className="relative">
+                  <img 
+                    src={logoUrl} 
+                    alt="Logo" 
+                    className="w-full rounded-lg object-cover aspect-square max-w-[150px] mx-auto"
+                  />
+                  <Button
+                    variant="destructive"
+                    size="icon"
+                    className="absolute top-2 right-2 h-8 w-8"
+                    onClick={() => setLogoUrl('')}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              ) : (
+                <ImageUpload 
+                  onImageSelect={(url) => {
+                    setLogoUrl(url)
+                    toast.success('Logo hochgeladen')
+                  }}
+                />
+              )}
             </CardContent>
           </Card>
         </div>

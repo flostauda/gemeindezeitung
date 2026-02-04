@@ -15,8 +15,9 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { TiptapEditor } from '@/components/editor/tiptap-editor'
+import { ImageUpload } from '@/components/editor/image-upload'
 import { toast } from 'sonner'
-import { ArrowLeft, Save } from 'lucide-react'
+import { ArrowLeft, Save, X } from 'lucide-react'
 import Link from 'next/link'
 import type { Verein } from '@/lib/supabase/types'
 
@@ -28,7 +29,8 @@ function generateSlug(title: string): string {
     .replace(/[üÜ]/g, 'ue')
     .replace(/ß/g, 'ss')
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
+    .replace(/^-+|-+$/g, '')
+    .substring(0, 80)
 }
 
 export default function NewVeranstaltungPage() {
@@ -36,7 +38,6 @@ export default function NewVeranstaltungPage() {
   const [loading, setLoading] = useState(false)
   const [vereine, setVereine] = useState<Verein[]>([])
   const [title, setTitle] = useState('')
-  const [slug, setSlug] = useState('')
   const [description, setDescription] = useState('')
   const [coverImage, setCoverImage] = useState('')
   const [location, setLocation] = useState('')
@@ -55,13 +56,6 @@ export default function NewVeranstaltungPage() {
     }
     loadVereine()
   }, [])
-
-  const handleTitleChange = (value: string) => {
-    setTitle(value)
-    if (!slug || slug === generateSlug(title)) {
-      setSlug(generateSlug(value))
-    }
-  }
 
   const handleSubmit = async (publish: boolean) => {
     if (!title.trim()) {
@@ -83,21 +77,9 @@ export default function NewVeranstaltungPage() {
       return
     }
 
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('tenant_id')
-      .eq('id', user.id)
-      .single()
-
-    if (!profile) {
-      toast.error('Profil nicht gefunden')
-      setLoading(false)
-      return
-    }
-
     const { error } = await supabase.from('veranstaltungen').insert({
       title,
-      slug: slug || generateSlug(title),
+      slug: generateSlug(title),
       description: description ? JSON.parse(description) : null,
       cover_image: coverImage || null,
       location: location || null,
@@ -105,7 +87,6 @@ export default function NewVeranstaltungPage() {
       end_date: endDate ? new Date(endDate).toISOString() : null,
       verein_id: vereinId || null,
       is_published: publish,
-      tenant_id: profile.tenant_id,
     })
 
     if (error) {
@@ -139,21 +120,13 @@ export default function NewVeranstaltungPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="title">Titel</Label>
+                <Label htmlFor="title">Titel *</Label>
                 <Input
                   id="title"
                   value={title}
-                  onChange={(e) => handleTitleChange(e.target.value)}
+                  onChange={(e) => setTitle(e.target.value)}
                   placeholder="Veranstaltungstitel eingeben..."
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="slug">URL-Slug</Label>
-                <Input
-                  id="slug"
-                  value={slug}
-                  onChange={(e) => setSlug(e.target.value)}
-                  placeholder="veranstaltungs-url"
+                  className="text-lg"
                 />
               </div>
               <div className="space-y-2">
@@ -248,15 +221,38 @@ export default function NewVeranstaltungPage() {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="coverImage">Titelbild URL</Label>
-                <Input
-                  id="coverImage"
-                  value={coverImage}
-                  onChange={(e) => setCoverImage(e.target.value)}
-                  placeholder="https://..."
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Titelbild</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {coverImage ? (
+                <div className="relative">
+                  <img 
+                    src={coverImage} 
+                    alt="Titelbild" 
+                    className="w-full rounded-lg object-cover aspect-video"
+                  />
+                  <Button
+                    variant="destructive"
+                    size="icon"
+                    className="absolute top-2 right-2 h-8 w-8"
+                    onClick={() => setCoverImage('')}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              ) : (
+                <ImageUpload 
+                  onImageSelect={(url) => {
+                    setCoverImage(url)
+                    toast.success('Titelbild hochgeladen')
+                  }}
                 />
-              </div>
+              )}
             </CardContent>
           </Card>
         </div>

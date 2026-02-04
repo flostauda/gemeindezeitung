@@ -24,10 +24,10 @@ const navigation = [
 ]
 
 interface AdminSidebarProps {
-  tenantName?: string
+  siteName?: string
 }
 
-export function AdminSidebar({ tenantName }: AdminSidebarProps) {
+export function AdminSidebar({ siteName }: AdminSidebarProps) {
   const pathname = usePathname()
   const router = useRouter()
 
@@ -42,7 +42,7 @@ export function AdminSidebar({ tenantName }: AdminSidebarProps) {
     <div className="flex h-full w-64 flex-col bg-gray-900">
       <div className="flex h-16 items-center px-6">
         <h1 className="text-xl font-bold text-white">
-          {tenantName || 'Gemeindezeitung'}
+          {siteName || 'Gemeindezeitung'}
         </h1>
       </div>
       <nav className="flex-1 space-y-1 px-3 py-4">

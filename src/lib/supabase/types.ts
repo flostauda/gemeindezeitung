@@ -9,52 +9,23 @@ export type Json =
 export interface Database {
   public: {
     Tables: {
-      tenants: {
-        Row: {
-          id: string
-          name: string
-          slug: string
-          logo_url: string | null
-          primary_color: string
-          created_at: string
-        }
-        Insert: {
-          id?: string
-          name: string
-          slug: string
-          logo_url?: string | null
-          primary_color?: string
-          created_at?: string
-        }
-        Update: {
-          id?: string
-          name?: string
-          slug?: string
-          logo_url?: string | null
-          primary_color?: string
-          created_at?: string
-        }
-      }
       profiles: {
         Row: {
           id: string
           full_name: string | null
           role: 'admin' | 'editor'
-          tenant_id: string
           created_at: string
         }
         Insert: {
           id: string
           full_name?: string | null
           role?: 'admin' | 'editor'
-          tenant_id: string
           created_at?: string
         }
         Update: {
           id?: string
           full_name?: string | null
           role?: 'admin' | 'editor'
-          tenant_id?: string
           created_at?: string
         }
       }
@@ -63,21 +34,18 @@ export interface Database {
           id: string
           name: string
           slug: string
-          tenant_id: string
           created_at: string
         }
         Insert: {
           id?: string
           name: string
           slug: string
-          tenant_id: string
           created_at?: string
         }
         Update: {
           id?: string
           name?: string
           slug?: string
-          tenant_id?: string
           created_at?: string
         }
       }
@@ -92,8 +60,10 @@ export interface Database {
           is_published: boolean
           published_at: string | null
           author_id: string | null
+          author_name: string | null
           category_id: string | null
-          tenant_id: string
+          verein_id: string | null
+          veranstaltung_id: string | null
           created_at: string
           updated_at: string
         }
@@ -107,8 +77,10 @@ export interface Database {
           is_published?: boolean
           published_at?: string | null
           author_id?: string | null
+          author_name?: string | null
           category_id?: string | null
-          tenant_id: string
+          verein_id?: string | null
+          veranstaltung_id?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -122,8 +94,10 @@ export interface Database {
           is_published?: boolean
           published_at?: string | null
           author_id?: string | null
+          author_name?: string | null
           category_id?: string | null
-          tenant_id?: string
+          verein_id?: string | null
+          veranstaltung_id?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -139,7 +113,11 @@ export interface Database {
           contact_phone: string | null
           website: string | null
           address: string | null
-          tenant_id: string
+          facebook: string | null
+          instagram: string | null
+          youtube: string | null
+          tiktok: string | null
+          whatsapp: string | null
           created_at: string
           updated_at: string
         }
@@ -153,7 +131,11 @@ export interface Database {
           contact_phone?: string | null
           website?: string | null
           address?: string | null
-          tenant_id: string
+          facebook?: string | null
+          instagram?: string | null
+          youtube?: string | null
+          tiktok?: string | null
+          whatsapp?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -167,7 +149,11 @@ export interface Database {
           contact_phone?: string | null
           website?: string | null
           address?: string | null
-          tenant_id?: string
+          facebook?: string | null
+          instagram?: string | null
+          youtube?: string | null
+          tiktok?: string | null
+          whatsapp?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -184,7 +170,6 @@ export interface Database {
           end_date: string | null
           verein_id: string | null
           is_published: boolean
-          tenant_id: string
           created_at: string
           updated_at: string
         }
@@ -199,7 +184,6 @@ export interface Database {
           end_date?: string | null
           verein_id?: string | null
           is_published?: boolean
-          tenant_id: string
           created_at?: string
           updated_at?: string
         }
@@ -214,22 +198,15 @@ export interface Database {
           end_date?: string | null
           verein_id?: string | null
           is_published?: boolean
-          tenant_id?: string
           created_at?: string
           updated_at?: string
         }
       }
     }
-    Functions: {
-      get_user_tenant_id: {
-        Args: Record<PropertyKey, never>
-        Returns: string
-      }
-    }
+    Functions: Record<string, never>
   }
 }
 
-export type Tenant = Database['public']['Tables']['tenants']['Row']
 export type Profile = Database['public']['Tables']['profiles']['Row']
 export type Category = Database['public']['Tables']['categories']['Row']
 export type Post = Database['public']['Tables']['posts']['Row']
